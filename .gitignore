@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env*
+
+# Private working notes (drafts, task prompts) — never published
+notes/
+
+# Throwaway technical spikes
+spikes/
+
+# Personal Claude Code settings
+.claude/settings.local.json
