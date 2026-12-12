@@ -53,9 +53,10 @@ Layout is namespaced into nodes and edges. Consistency rules:
 | Unsupported `schemaVersion` (e.g. a file from a newer app version) | 1 | It is unknown how to read the document |
 | Unknown node `kind` | 1 | No rule knows what the element means |
 | Unknown `condition.type` variant | 1 | Same as above |
-| Empty node or edge `id` | 1 | No identity; the element cannot be pointed at |
+| Empty process, node or edge `id` | 1 | No identity; the element cannot be pointed at |
 | Duplicate `id` in `nodes` or in `edges` | 1 | The editor never produces duplicates; pointing by ID would be ambiguous; diagram libraries cannot render such a graph |
 | `label: ""` | 2 | A normal state during editing |
+| Process `name: ""` | 2 | A normal state during editing (e.g. while renaming); a rule reports it |
 | `source`/`target` points to a missing node (including `""`) | 2 | The edge has its own ID, so the problem can be pointed at |
 | No start node | 2 | The normal state of a new process |
 | A decision with one branch or without conditions | 2 | A normal state during editing |
@@ -188,6 +189,7 @@ Decision D2 is protected by schema tests. The "must accept" list guards against 
 **The schema must accept:**
 - an empty process (zero nodes and edges);
 - a process without a start node;
+- a process with `name: ""`;
 - a node with `label: ""`;
 - an edge whose `source` or `target` does not point to an existing node (including `""`);
 - a decision with one branch, and a decision edge without a `condition`;
@@ -202,6 +204,6 @@ Decision D2 is protected by schema tests. The "must accept" list guards against 
 - an unknown `kind`;
 - an unknown `condition.type`;
 - a `{ type: 'text' }` condition without a `label` field;
-- an empty node or edge `id`;
+- an empty process, node or edge `id`;
 - a duplicate `id` in `nodes` or in `edges`;
 - `nodes` or `edges` that are not arrays.
