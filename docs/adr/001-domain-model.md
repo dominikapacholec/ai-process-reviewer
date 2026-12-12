@@ -68,7 +68,7 @@ Layout is namespaced into nodes and edges. Consistency rules:
 
 - `NodeId` and `EdgeId` are branded strings (Zod `.brand()`), so mixing up a node ID and an edge ID is a compile error. `ProcessId` is a plain `string`.
 - IDs are opaque, generated once when an element is created (`crypto.randomUUID()`), and never derived from labels.
-- The editor and the domain use the same IDs, so the mapper does not translate identifiers. **Condition:** the spike confirms that the chosen library accepts externally assigned IDs and never rewrites them.
+- The editor and the domain use the same IDs, so the mapper does not translate identifiers. **Condition:** the spike confirms that the chosen library accepts externally assigned IDs and never rewrites them. *Confirmed by the Workflow Builder spike; see ADR-002 (D1, D6), which also refines how edge IDs drawn in the editor are generated.*
 
 ### D4. Nodes
 
